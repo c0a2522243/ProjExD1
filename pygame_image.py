@@ -20,17 +20,18 @@ def main():
         for event in pg.event.get():
             if event.type == pg.QUIT: return
 
-        key_lst = pg.key.get_pressed()  
-        
-        kkt_rct.move_ip(-1, 0)
-        if key_lst[pg.K_UP]:  
-            kkt_rct.move_ip(0, -1)
-        if key_lst[pg.K_DOWN]:  
-            kkt_rct.move_ip(0, +1)
-        if key_lst[pg.K_LEFT]:  
-            kkt_rct.move_ip(-1, 0)
-        if key_lst[pg.K_RIGHT]:  
-            kkt_rct.move_ip(+2, 0)
+        l=-1
+        r=0
+        key_lst = pg.key.get_pressed()
+        if key_lst[pg.K_UP]:
+            r-=1
+        if key_lst[pg.K_DOWN]:
+            r+=1
+        if key_lst[pg.K_LEFT]:
+            l+=-1
+        if key_lst[pg.K_RIGHT]:
+            l+=2
+        kkt_rct.move_ip((l,r))
 
         x=tmr%3200#練習5
         screen.blit(bg_img, [-x, 0])#練習2
