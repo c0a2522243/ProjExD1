@@ -22,7 +22,7 @@ def main():
         screen.blit(kkt_img, [300, 200])#練習4
         pg.display.update()
         tmr += 10       
-        clock.tick(10)
+        clock.tick(200)#練習6
 
 
 if __name__ == "__main__":
